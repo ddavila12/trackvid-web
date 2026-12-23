@@ -1,0 +1,215 @@
+/* ============================================================
+   TrackVid · Portafolio — versión imprimible (PDF A4)
+   Se carga con media="print": no afecta cómo se ve la web.
+   Para regenerar el PDF: imprimir index.html desde Chrome en A4,
+   márgenes "Ninguno" y "Gráficos de fondo" activado.
+   ============================================================ */
+@page{size:A4;margin:0}
+
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  html,body{background:#070d1a!important;overflow:visible!important;width:auto!important}
+  html{scroll-behavior:auto!important}
+  body{font-size:9pt;line-height:1.45;overflow-x:visible}
+
+  /* Contenedor y secciones */
+  .wrap{width:auto!important;max-width:none!important;margin:0!important;padding:0 14mm!important;box-sizing:border-box}
+  .section{padding:11mm 0 7mm!important}
+  .section-head{max-width:160mm!important;margin-bottom:6mm!important}
+  .section-head.center{margin-inline:auto!important;text-align:center}
+  .section-head p{font-size:9.4pt!important;margin-top:2.6mm!important;max-width:150mm}
+  .section-head.center p{margin-inline:auto}
+  .section h2{font-size:23pt!important;line-height:1.08!important}
+  .eyebrow{font-size:6.6pt!important;padding:1.4mm 3mm!important;margin-bottom:2.6mm!important;gap:1.6mm!important}
+  .eyebrow::before{width:1.6mm!important;height:1.6mm!important}
+  .grad{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+    color:#5fc9ff!important;-webkit-text-fill-color:#5fc9ff!important}
+
+  /* Las animaciones de aparición salen ya visibles */
+  .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .float-card{animation:none!important}
+
+  /* ---------- Barra superior: solo la marca ---------- */
+  .topbar{position:static!important;inset:auto!important;background:transparent!important;border:0!important;
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-top:12mm}
+  .topbar .nav{height:auto!important;padding:0;justify-content:flex-start}
+  .topbar .brand{font-size:15pt!important;gap:2.8mm!important}
+  .topbar .brand img{width:10mm!important;height:10mm!important;border-radius:2.6mm!important}
+  .topbar .brand small{display:block!important;font-size:5.8pt!important;margin-top:.9mm;letter-spacing:.14em}
+  .topbar .nav-links,.topbar .nav-cta{display:none!important}
+
+  /* ---------- Portada: hero ---------- */
+  .hero{padding:15mm 0 8mm!important;overflow:visible!important}
+  .hero::after{display:none}
+  .hero-grid{display:grid!important;grid-template-columns:1.06fr .94fr!important;align-items:start!important;
+    grid-template-areas:"eyebrow visual" "title visual" "lead visual" "actions visual" "note visual" "stats stats";
+    column-gap:9mm!important;row-gap:0!important}
+  .hero-copy{display:contents}
+  .hero-copy .eyebrow{grid-area:eyebrow;justify-self:start;margin:0 0 4.6mm!important}
+  .hero h1{grid-area:title;font-size:38pt!important;line-height:1.03!important;letter-spacing:-.035em!important}
+  .hero .lead{grid-area:lead;font-size:12pt!important;line-height:1.5;margin-top:5.8mm!important;max-width:none!important}
+  .hero-actions{grid-area:actions;margin-top:7mm!important;gap:3mm!important}
+  .hero-actions .btn{font-size:8.6pt!important;padding:2.8mm 4.6mm!important;border-radius:2.6mm!important;box-shadow:none!important;gap:2mm!important}
+  .hero-actions .btn svg{width:4mm!important;height:4mm!important}
+  .hero-note{grid-area:note;font-size:7.8pt!important;margin-top:4.4mm!important;gap:2mm!important;align-items:flex-start!important}
+  .hero-note svg{width:3.4mm!important;height:3.4mm!important;margin-top:.7mm}
+  .hero-stats{grid-area:stats;display:grid!important;grid-template-columns:repeat(4,1fr)!important;margin-top:15mm!important;
+    border-radius:4mm!important;background:rgba(255,255,255,.045)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .hero-stats div{padding:4.6mm 4.2mm!important;border-left:1px solid var(--line)!important}
+  .hero-stats div:first-child{border-left:0!important}
+  .hero-stats b{font-size:20pt!important}
+  .hero-stats div:last-child b{font-size:17.4pt!important;white-space:nowrap!important}
+  .hero-stats span{font-size:7.3pt!important;margin-top:1mm!important;line-height:1.35}
+
+  .cover-foot{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:6mm!important;
+    margin:9mm 14mm 0!important;padding-top:4mm!important;border-top:1px solid var(--line)!important;
+    font-size:7.4pt!important;color:var(--muted)!important;letter-spacing:.04em!important;line-height:1.4}
+  .cover-foot b{color:var(--ink);font-weight:700}
+  .cover-foot a{color:#cfdcf3;text-decoration:none}
+  .cover-foot span:last-child{white-space:nowrap!important}
+
+  .hero-visual{grid-area:visual;align-self:center;perspective:none!important;max-width:none!important;margin:1mm 0 0!important;width:auto!important}
+  .browser{transform:none!important;border-radius:4mm!important;
+    box-shadow:0 0 0 1px rgba(79,195,247,.1),0 10mm 24mm -10mm rgba(30,136,229,.6)!important}
+  .hero-visual:hover .browser{transform:none!important}
+  .browser-bar{padding:2.2mm 3mm!important;gap:1.5mm!important}
+  .browser-bar i{width:2mm!important;height:2mm!important}
+  .browser-bar span{font-size:6.4pt!important;padding:1mm 2.4mm!important;border-radius:2mm!important;margin-left:2mm!important}
+  .float-card{animation:none!important;padding:2.1mm 2.8mm!important;border-radius:3mm!important;gap:2.2mm!important;
+    background:rgba(13,23,44,.96)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 6mm 12mm -5mm rgba(0,0,0,.8)!important}
+  .float-card .ico{width:7.4mm!important;height:7.4mm!important;border-radius:2.2mm!important}
+  .float-card .ico svg{width:4mm!important;height:4mm!important}
+  .float-card b{font-size:7.5pt!important}
+  .float-card small{font-size:6.2pt!important}
+  .fc-1{top:-4mm!important;right:-2mm!important}
+  .fc-2{bottom:11mm!important;left:-5mm!important}
+  .fc-3{bottom:-4mm!important;right:3mm!important}
+
+  /* ---------- Compatibilidad ---------- */
+  .brands-strip{padding:5mm 0 5.4mm!important;border-block:1px solid var(--line)!important;background:rgba(255,255,255,.02)!important;break-inside:avoid}
+  .brands-strip p{font-size:6.6pt!important;margin-bottom:3mm!important;letter-spacing:.14em}
+  .chips{gap:1.5mm 1.8mm!important}
+  .chip{font-size:6.8pt!important;padding:1.1mm 2.8mm!important;line-height:1.3}
+
+  /* ---------- Funciones ---------- */
+  #funciones{break-before:page;padding:11mm 0 7mm!important}
+  #funciones .section-head{max-width:170mm!important;margin-bottom:5.4mm!important}
+  .features-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:2.8mm 4.4mm!important}
+  .fcard{grid-column:auto!important;padding:3.1mm 4.2mm 3.3mm!important;border-radius:3.8mm!important;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025))!important;break-inside:avoid;overflow:hidden!important}
+  .fcard:hover{transform:none!important}
+  .fcard .fico{float:left!important;width:7.6mm!important;height:7.6mm!important;border-radius:2.2mm!important;margin:0 2.8mm 0 0!important}
+  .fcard .fico svg{width:4mm!important;height:4mm!important}
+  .fcard h3{font-size:10.2pt!important;height:7.6mm;display:flex!important;align-items:center;margin:0 0 2mm!important;line-height:1.2!important}
+  .fcard ul{clear:both}
+  .fcard li{font-size:7.65pt!important;margin-top:1.15mm!important;padding-left:4mm!important;line-height:1.4!important}
+  .fcard li::before{width:1.7mm!important;height:1.7mm!important;left:.3mm!important;top:.52em!important;border-radius:.6mm!important;box-shadow:none!important}
+
+  /* ---------- Galería ---------- */
+  .gallery{background:transparent!important;break-before:page;padding:12mm 0 4mm!important}
+  .gallery .section-head{margin-bottom:5.4mm!important}
+  .shots{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:3.6mm!important}
+  .shot{border-radius:3.6mm!important;break-inside:avoid;background:#0c1528!important}
+  .shot:hover{transform:none!important;box-shadow:none!important}
+  .shot figcaption{padding:11mm 3mm 2.6mm!important;gap:0!important}
+  .shot figcaption b{font-size:8.4pt!important}
+  .shot figcaption span{font-size:6.8pt!important;line-height:1.35!important}
+
+  /* ---------- Cómo funciona ---------- */
+  #como-funciona{padding:7mm 0 9mm!important;break-inside:avoid}
+  #como-funciona .section-head{margin-bottom:5.4mm!important}
+  .steps{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:3.6mm!important}
+  .step{padding:4mm 3.8mm 4mm!important;border-radius:3.8mm!important;break-inside:avoid}
+  .step::before{font-size:19pt!important;margin-bottom:2.4mm!important}
+  .step h3{font-size:9.6pt!important;margin-bottom:1.8mm!important}
+  .step p{font-size:7.5pt!important;line-height:1.42!important}
+  .step .tag{font-size:5.8pt!important;margin-top:2.6mm!important;padding:.8mm 2mm!important;letter-spacing:.06em!important;line-height:1.35}
+
+  /* ---------- Planes ---------- */
+  .plans{background:#070d1a!important;break-before:page;padding:12mm 0 7mm!important}
+  .plans .section-head{margin-bottom:4mm!important}
+  .billing-row{display:none!important}
+  .plans-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4mm!important;margin-top:9mm!important}
+  .plan{padding:5mm 4.6mm 3.8mm!important;border-radius:4.2mm!important;break-inside:avoid;
+    background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025))!important}
+  .plan:hover{transform:none!important}
+  .plan.featured{background:linear-gradient(180deg,rgba(30,136,229,.24),rgba(16,29,56,.72) 45%,rgba(255,255,255,.03))!important;
+    border-color:rgba(79,195,247,.55)!important;box-shadow:0 0 0 1px rgba(79,195,247,.12)!important}
+  .plan .badge{top:-3mm!important;font-size:6pt!important;padding:1.2mm 3mm!important;letter-spacing:.09em!important}
+  .plan h3{font-size:12.6pt!important}
+  .plan .pdesc{font-size:8pt!important;margin-top:1.4mm!important;min-height:10.4mm!important;line-height:1.38!important}
+  .plan .price{margin-top:2.8mm!important;padding-bottom:2.6mm!important;gap:1.2mm!important}
+  .plan .cur{font-size:10.5pt!important;margin-bottom:1.4mm!important}
+  .plan .num{font-size:26pt!important}
+  .plan .per{font-size:7.2pt!important;margin-bottom:1.4mm!important;line-height:1.25!important;white-space:nowrap!important}
+  .plan .billed{font-size:7.3pt!important;margin-top:1.6mm!important;min-height:0!important}
+  .plan ul{margin:3mm 0 3.6mm!important;gap:1.35mm!important}
+  .plan li{font-size:8pt!important;gap:1.8mm!important;line-height:1.38!important}
+  .plan li svg{width:3.3mm!important;height:3.3mm!important;margin-top:.55mm!important}
+  .plan li.head{margin-top:.3mm!important;margin-bottom:.2mm!important}
+  .plan .btn{font-size:8.2pt!important;padding:2.6mm 3mm!important;border-radius:2.6mm!important;width:100%!important;box-shadow:none!important}
+  .plan .foot{font-size:7.1pt!important;margin-top:2.6mm!important;line-height:1.35!important}
+  .plans-foot{margin-top:5mm!important;padding:3.2mm 4.4mm!important;font-size:7.7pt!important;border-radius:3.2mm!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:5mm!important;line-height:1.4}
+  .plans-foot .btn{font-size:7.6pt!important;padding:2.2mm 3.6mm!important;border-radius:2.4mm!important;white-space:nowrap}
+  .plans-foot .btn svg{width:3.4mm!important;height:3.4mm!important}
+
+  /* ---------- Tabla comparativa ---------- */
+  .compare{break-before:page;margin-top:0!important}
+  .compare h3{font-size:18pt!important;margin-bottom:1.8mm!important}
+  .compare > p{font-size:9.2pt!important;margin-bottom:5mm!important}
+  .table-scroll{overflow:visible!important;border-radius:4mm!important;background:rgba(255,255,255,.025)!important}
+  table.cmp{min-width:0!important;width:100%!important;font-size:8.5pt!important;table-layout:fixed}
+  .cmp th,.cmp td{padding:2.05mm 2.2mm!important}
+  .cmp thead th{position:static!important;font-size:8.1pt!important;padding-top:3mm!important;padding-bottom:3mm!important}
+  .cmp thead th:first-child{width:46%;text-align:left;padding-left:3.8mm}
+  .cmp tbody th{font-size:8.6pt!important;min-width:0!important;padding-left:3.8mm!important}
+  .cmp .ok{width:4.4mm!important;height:4.4mm!important}
+  .cmp .ok svg{width:2.6mm!important;height:2.6mm!important}
+  .cmp .txt{font-size:7.9pt!important}
+  .cmp-legend{display:flex!important;align-items:center!important;gap:6mm!important;margin-top:4.2mm!important;
+    font-size:7.9pt!important;color:var(--muted)!important;line-height:1.4}
+  .cmp-legend .lg-ok{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:4.4mm!important;height:4.4mm!important;border-radius:50%!important;margin-right:1.4mm!important;
+    background:rgba(46,204,113,.16)!important;color:#5fe39a!important;font-size:7pt!important;font-weight:700!important}
+  .cmp-legend .lg-no{color:var(--muted2)!important;margin-right:1.4mm!important;font-weight:700!important}
+  .cmp-legend .cmp-note{margin-left:auto!important;color:var(--muted2)!important;font-size:7.6pt!important}
+  .cmp-legend .cmp-note a{color:#cfdcf3!important;text-decoration:none}
+
+  /* ---------- Seguridad ---------- */
+  #seguridad{break-before:page;padding:12mm 0 6mm!important}
+  .sec-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:3.6mm 4.4mm!important}
+  .sec-card{padding:4mm 4.4mm!important;gap:3.4mm!important;border-radius:3.8mm!important;break-inside:avoid;background:rgba(255,255,255,.04)!important}
+  .sec-card .sico{width:9mm!important;height:9mm!important;border-radius:2.8mm!important}
+  .sec-card .sico svg{width:4.4mm!important;height:4.4mm!important}
+  .sec-card h3{font-size:10.2pt!important;margin-bottom:1.2mm!important}
+  .sec-card p{font-size:8pt!important;line-height:1.45!important}
+
+  /* ---------- Preguntas frecuentes ---------- */
+  #faq{padding:8mm 0 6mm!important}
+  #faq .section-head{margin-bottom:5mm!important}
+  .faq{max-width:none!important}
+  .faq details{border-radius:3mm!important;margin-bottom:3.2mm!important;break-inside:avoid;
+    border-color:var(--line)!important;background:rgba(255,255,255,.035)!important}
+  .faq summary{padding:3.4mm 4mm!important;font-size:9.4pt!important;line-height:1.35}
+  .faq summary::after{width:5mm!important;height:5mm!important;font-size:9.8pt!important;border-radius:1.6mm!important;
+    content:"–"!important;transform:none!important}
+  .faq .ans{padding:0 4mm 4mm!important;font-size:8.4pt!important;line-height:1.58!important}
+
+  /* ---------- Contacto ---------- */
+  #contacto{padding:7mm 0 0!important;break-inside:avoid}
+  .cta{grid-template-columns:1.35fr .65fr!important;gap:6mm!important;padding:8mm 9mm!important;border-radius:6mm!important;break-inside:avoid}
+  .cta h2{font-size:22pt!important}
+  .cta .eyebrow{margin-bottom:2.6mm!important}
+  .cta p{font-size:9pt!important;margin-top:2.6mm!important;max-width:none!important}
+  .cta-contact{margin-top:4mm!important;font-size:7.7pt!important;gap:2mm 4.4mm!important;align-items:center}
+  .cta-contact svg{width:3.4mm!important;height:3.4mm!important}
+  .cta-contact a.wa svg{color:#5fe39a!important}
+  .cta-actions{gap:2.2mm!important}
+  .cta-actions .btn{font-size:8.2pt!important;padding:2.6mm 4mm!important;border-radius:2.6mm!important;box-shadow:none!important}
+
+  /* ---------- Pie ---------- */
+  footer{margin-top:7mm!important;padding:4.6mm 0 5mm!important;background:#050a14!important;break-inside:avoid}
+  .foot-grid{display:none!important}
+  .foot-bottom{margin-top:0!important;padding-top:0!important;border-top:0!important;font-size:7.2pt!important;gap:3mm 6mm!important}
+  .foot-bottom .mini img{width:4.6mm!important;height:4.6mm!important;border-radius:1.2mm!important}
+}

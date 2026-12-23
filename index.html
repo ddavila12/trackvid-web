@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es-NI">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackVid · Plataforma de rastreo GPS para flotas, vehículos y personas</title>
+<meta name="description" content="TrackVid es la plataforma de rastreo GPS en tiempo real: mapa en vivo, antirrobo, flotas, formularios, video, sensores y marca blanca. Planes desde $9 por unidad al mes.">
+<meta name="theme-color" content="#070d1a">
+<meta property="og:title" content="TrackVid · Control total de tu flota en tiempo real">
+<meta property="og:description" content="Rastreo GPS profesional 100% marca blanca: mapa en vivo, antirrobo, operación de flota, evidencias y más. Conoce los planes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ddavila12.github.io/trackvid-web/">
+<meta property="og:site_name" content="TrackVid">
+<meta property="og:locale" content="es_NI">
+<meta property="og:image" content="https://ddavila12.github.io/trackvid-web/img/og-trackvid.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TrackVid: control total de tu flota en tiempo real">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon-512.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="estilos-print.css" media="print">
+</head>
+<body>
+
+<!-- ====== Iconos (sprite SVG) ====== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m23 7-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M8 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M12 18h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/><path d="M19 3v4M17 5h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M6 16V11a4 4 0 0 1 4-4h5"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M3 22h12M4 9h10M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></symbol>
+</svg>
+
+<!-- ====== Barra superior ====== -->
+<header class="topbar" id="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="TrackVid, inicio">
+      <img src="img/icon-512.png" alt="Isotipo de TrackVid">
+      <span>TrackVid<small>Rastreo GPS profesional</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Secciones del portafolio">
+      <a href="#funciones">Funciones</a>
+      <a href="#pantallas">Pantallas</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#planes">Planes</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-wa" href="https://wa.me/50587314173?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20TrackVid" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al +505 8731 4173" title="WhatsApp +505 8731 4173"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-wa"/></svg></a>
+      <a class="btn btn-primary btn-sm" href="#contacto">Solicitar demo</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ====== Hero ====== -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Rastreo GPS profesional · Marca blanca</span>
+      <h1>Control total de tu flota, <span class="grad">en tiempo real.</span></h1>
+      <p class="lead">TrackVid reúne en una sola plataforma el <b>rastreo en vivo</b>, el <b>antirrobo con corte de motor</b>, la <b>operación de tu flota</b>, <b>formularios, evidencias y video</b>. En la web y en el teléfono, con tu propia marca.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#planes">Ver planes y precios <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#pantallas">Conocer la plataforma</a>
+      </div>
+      <p class="hero-note">
+        <svg fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
+        Compatible con Teltonika, Concox, Queclink, Meitrack, Ruptela y más de 20 protocolos GPS.
+      </p>
+      <div class="hero-stats" aria-label="Cifras de la plataforma">
+        <div><b data-count="20" data-suffix="+">20+</b><span>marcas y protocolos GPS</span></div>
+        <div><b data-count="31" data-suffix=" días">31 días</b><span>de historial de recorridos</span></div>
+        <div><b data-count="100" data-suffix="%">100%</b><span>marca blanca y multiempresa</span></div>
+        <div><b>Web + App</b><span>PWA instalable en iPhone y Android</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span>panel.trackvid.com/rastreo-en-vivo</span></div>
+        <img src="img/pantalla-mapa.jpeg" alt="Panel de TrackVid con el mapa satelital, unidades en movimiento y lista de vehículos" width="1140" height="840" fetchpriority="high">
+      </div>
+      <div class="float-card fc-1">
+        <span class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-truck"/></svg></span>
+        <span><b>En ruta · 46 km/h</b><small>Camiones, motos y pickups en vivo</small></span>
+      </div>
+      <div class="float-card fc-2">
+        <span class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-map"/></svg></span>
+        <span><b>Geocerca: Bodega central</b><small>Entradas y salidas con hora exacta</small></span>
+      </div>
+      <div class="float-card fc-3">
+        <span class="ico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-alert"/></svg></span>
+        <span><b>Alerta crítica</b><small>Puerta abierta con el vehículo cerrado</small></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Solo visible al imprimir el portafolio en PDF -->
+  <p class="print-only cover-foot">
+    <span><b>TrackVid</b> · Portafolio de la plataforma</span>
+    <span><a href="mailto:ventas@trackvid.com">ventas@trackvid.com</a> · <a href="https://wa.me/50587314173?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20TrackVid" target="_blank" rel="noopener">WhatsApp +505 8731 4173</a> · <a href="https://rastreo.solutionstrack.com" target="_blank" rel="noopener">rastreo.solutionstrack.com</a></span>
+  </p>
+</section>
+
+<!-- ====== Compatibilidad ====== -->
+<div class="brands-strip">
+  <div class="wrap">
+    <p>Compatible con los equipos GPS que ya usas</p>
+    <div class="chips">
+      <span class="chip">Teltonika FMC130 · FMC920</span>
+      <span class="chip">Teltonika DualCam</span>
+      <span class="chip">Concox / GT06</span>
+      <span class="chip">JT/T 808 · JT/T 1078</span>
+      <span class="chip">Queclink</span>
+      <span class="chip">Meitrack</span>
+      <span class="chip">Ruptela</span>
+      <span class="chip">Suntech</span>
+      <span class="chip">Coban · GPS103</span>
+      <span class="chip">H02</span>
+      <span class="chip">TK103 · TK102</span>
+      <span class="chip">Meiligao</span>
+      <span class="chip">GT02 · Eelink</span>
+      <span class="chip">Wialon IPS</span>
+      <span class="chip">Globalstar SmartOne</span>
+      <span class="chip">Iridium Edge</span>
+      <span class="chip">App celular · OsmAnd</span>
+      <span class="chip more">+ más protocolos en el mismo puerto</span>
+    </div>
+  </div>
+</div>
+
+<!-- ====== Funciones ====== -->
+<section class="section" id="funciones">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Todo lo que ofrece TrackVid</span>
+      <h2>Una plataforma, <span class="grad">toda la operación.</span></h2>
+      <p>Desde saber dónde está cada vehículo hasta controlar entregas, combustible, conductores, evidencias y costos. Todo integrado, sin instalar varios sistemas.</p>
+    </div>
+
+    <div class="features-grid">
+      <article class="fcard span-2 reveal">
+        <div class="fico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-map"/></svg></div>
+        <h3>Rastreo en vivo y mapas profesionales</h3>
+        <ul>
+          <li><b>Posiciones en tiempo real</b> con estela de los últimos 10 minutos y recorrido con flechas de dirección.</li>
+          <li><b>Google Maps</b> (calles, satélite, híbrido, relieve, tráfico y Street View), OpenStreetMap, satélite Esri, Mapbox y HERE.</li>
+          <li><b>¿Dónde está?</b> con dirección y referencia local: cuadras, "arriba/al lago", puntos de referencia y geocercas.</li>
+          <li><b>Waze en vivo</b> y reportes en la vía propios: accidentes, policía, peligros, tráfico y cierres.</li>
+          <li><b>Buscador de lugares</b>, enfoque por unidad, tarjeta flotante y modo claro u oscuro.</li>
+        </ul>
+      </article>
+
+      <article class="fcard reveal" data-delay="1">
+        <div class="fico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-shield"/></svg></div>
+        <h3>Antirrobo y comandos remotos</h3>
+        <ul>
+          <li><b>Corte y reactivación de motor</b>, solo a menos de 20 km/h.</li>
+          <li><b>Seguros de puertas, cajuela y sirena</b> por relé o CAN-CONTROL.</li>
+          <li><b>Modo vigilancia</b> y horario permitido con alertas inmediatas.</li>
+          <li><b>Comandos con PIN + 2FA</b> y confirmación del equipo en 60 s.</li>
+        </ul>
+      </article>
+
+      <article class="fcard reveal">
+        <div class="fico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-truck"/></svg></div>
+        <h3>Flota, viajes y operación</h3>
+        <ul>
+          <li><b>Viajes, paradas, ralentí</b>, kilómetros, velocidad máxima y excesos.</li>
+          <li><b>Rutas programadas</b> con monitoreo, avisos de retraso y optimización.</li>
+          <li><b>Horas de servicio (HOS)</b> y control de jornada del conductor.</li>
+          <li><b>Mantenimiento preventivo</b>, horómetro y contadores.</li>
+        </ul>
+      </article>
+
+      <article class="fcard reveal" data-delay="1">
+        <div class="fico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-users"/></svg></div>
+        <h3>Conductores y costos</h3>
+        <ul>
+          <li><b>Puntaje de seguridad</b>, ranking y maniobras bruscas.</li>
+          <li><b>Inspecciones preoperativas</b> y gastos con revisión.</li>
+          <li><b>Tareas y entregas</b> con firma, foto y ubicación.</li>
+          <li><b>Combustible</b>: cargas, km/l y costo por kilómetro.</li>
+        </ul>
+      </article>
+
+      <article class="fcard reveal" data-delay="2">
+        <div class="fico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-file"/></svg></div>
+        <h3>Formularios y evidencias</h3>
+        <ul>
+          <li><b>22 tipos de preguntas</b> y 19 plantillas listas para usar.</li>
+          <li><b>Fotos, firma, audio y cálculo automático</b> de fórmulas.</li>
+          <li><b>Diagrama de daños</b>, enlaces públicos y modo prueba.</li>
+          <li><b>Cumplimiento, revisión</b> y exportación a Excel o PDF.</li>
+        </ul>
+      </article>
+
+      <article class="fcard reveal">
+        <div class="fico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bell"/></svg></div>
+        <h3>Alertas y automatización</h3>
+        <ul>
+          <li><b>Centro de alertas</b> con gravedad, SLA, acuse y cierre.</li>
+          <li><b>Automatizaciones</b> por geocerca, velocidad, tiempo o sensores.</li>
+          <li><b>Avisos push</b> a la app, correo SMTP y WhatsApp Cloud API.</li>
+          <li><b>Reportes programados</b> enviados por correo.</li>
+        </ul>
+      </article>
+
+      <article class="fcard reveal" data-delay="1">
+        <div class="fico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-cpu"/></svg></div>
+        <h3>Sensores y diagnóstico</h3>
+        <ul>
+          <li><b>Combustible, temperatura, humedad</b>, iButton/RFID, BLE y EYE.</li>
+          <li><b>Diagnóstico CAN/OBD</b>: códigos de falla en español y sobrecalentamiento.</li>
+          <li><b>Alertas por sensor alto/bajo</b> con calibración por unidad.</li>
+          <li><b>Detección de fatiga, distracción</b>, punto ciego y cámara tapada.</li>
+        </ul>
+      </article>
+
+      <article class="fcard reveal" data-delay="2">
+        <div class="fico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-video"/></svg></div>
+        <h3>Video en vivo y cámaras</h3>
+        <ul>
+          <li><b>Video en tiempo real JT/T 1078</b> (H.264/H.265) en el navegador.</li>
+          <li><b>Cámaras DualCam</b> y fotos automáticas ante alertas.</li>
+          <li><b>Evidencias</b> con retención configurable de 30 días.</li>
+          <li><b>Enlaces para compartir</b> ubicación o video con permiso temporal.</li>
+        </ul>
+      </article>
+
+      <article class="fcard reveal">
+        <div class="fico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-building"/></svg></div>
+        <h3>Marca blanca y revendedores</h3>
+        <ul>
+          <li><b>Tu nombre, colores, logo y frase</b> en el panel y la app.</li>
+          <li><b>Multiempresa</b> con permisos por usuario y por módulo.</li>
+          <li><b>Cobros automáticos</b>, facturas y suspensión por mora.</li>
+          <li><b>Respaldos diarios</b>, auditoría inmutable y reenvío de datos firmado.</li>
+        </ul>
+      </article>
+
+      <article class="fcard reveal" data-delay="1">
+        <div class="fico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone"/></svg></div>
+        <h3>App móvil y asistente con IA</h3>
+        <ul>
+          <li><b>PWA instalable</b> en iPhone y Android, sin tienda de apps.</li>
+          <li><b>Notificaciones push</b>, comandos y mapa con las mismas funciones.</li>
+          <li><b>Asistente con IA</b> conectado a los datos de tu flota; acepta texto e imágenes.</li>
+          <li><b>Integraciones</b>: SMTP, WhatsApp, mapas, datos crudos CSV y API.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Galería de pantallas reales ====== -->
+<section class="section gallery" id="pantallas">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">La plataforma por dentro</span>
+      <h2>Pantallas reales, <span class="grad">no maquetas.</span></h2>
+      <p>Así se ve TrackVid funcionando: mapa satelital con unidades en vivo, ficha de cada vehículo, viajes, reportes, tableros, formularios y centro de alertas.</p>
+    </div>
+
+    <div class="shots">
+      <figure class="shot reveal">
+        <img src="img/pantalla-mapa.jpeg" alt="Mapa satelital en vivo con unidades, velocidades y alertas recientes" loading="lazy">
+        <figcaption><b>Rastreo en vivo</b><span>Mapa satelital, lista de unidades, estado y alertas del momento.</span></figcaption>
+      </figure>
+      <figure class="shot reveal" data-delay="1">
+        <img src="img/pantalla-ficha.jpeg" alt="Ficha de una unidad con velocidad, conductor, dirección, motor, batería y puertas" loading="lazy">
+        <figcaption><b>Ficha de unidad</b><span>Velocidad, conductor, ubicación, motor, batería y estado de puertas.</span></figcaption>
+      </figure>
+      <figure class="shot reveal" data-delay="2">
+        <img src="img/pantalla-viajes.jpeg" alt="Pantalla de viajes con distancia, tiempo de manejo, ralentí y recorrido en el mapa" loading="lazy">
+        <figcaption><b>Viajes y recorridos</b><span>Km, tiempo de manejo, paradas, velocidad máxima y gráfica.</span></figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <img src="img/pantalla-reportes.jpeg" alt="Consolidado de recorridos de la flota con exportación a Excel y PDF" loading="lazy">
+        <figcaption><b>Reportes consolidados</b><span>Toda la flota por día, exportable a Excel, PDF y CSV.</span></figcaption>
+      </figure>
+      <figure class="shot reveal" data-delay="1">
+        <img src="img/pantalla-formularios.jpeg" alt="Módulo de formularios con plantillas de inspección, cumplimiento y respuestas" loading="lazy">
+        <figcaption><b>Formularios</b><span>Plantillas, respuestas, cumplimiento y enlaces públicos.</span></figcaption>
+      </figure>
+      <figure class="shot reveal" data-delay="2">
+        <img src="img/pantalla-alertas.jpeg" alt="Centro de alertas con gravedad, alertas sin atender, críticas y vencidas por SLA" loading="lazy">
+        <figcaption><b>Centro de alertas</b><span>Gravedad, tiempos de atención (SLA), acuse y cierre.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Cómo funciona ====== -->
+<section class="section" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>De la instalación al control, <span class="grad">en cuatro pasos.</span></h2>
+      <p>No necesitas cambiar tus equipos ni contratar varios sistemas. Instalas el GPS, lo conectas y empiezas a monitorear.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <h3>Instala el equipo GPS</h3>
+        <p>Coloca un rastreador compatible en el vehículo (Teltonika FMC130/FMC920 o cualquiera de las marcas soportadas) con su SIM de datos.</p>
+        <span class="tag">Vehículo · Moto · Persona · Objeto</span>
+      </article>
+      <article class="step reveal" data-delay="1">
+        <h3>Conéctalo a TrackVid</h3>
+        <p>Apunta el equipo al servidor (puerto 5027). La plataforma reconoce el protocolo automáticamente y empieza a recibir posiciones.</p>
+        <span class="tag">Un solo puerto, todas las marcas</span>
+      </article>
+      <article class="step reveal" data-delay="2">
+        <h3>Configura tu operación</h3>
+        <p>Crea empresas, usuarios, unidades, geocercas, rutas, formularios y reglas de alerta. Todo con permisos por usuario y por módulo.</p>
+        <span class="tag">Panel web + App móvil</span>
+      </article>
+      <article class="step reveal" data-delay="3">
+        <h3>Monitorea y actúa</h3>
+        <p>Sigue la flota en vivo, recibe alertas, revisa recorridos y reportes, envía comandos remotos y controla los costos.</p>
+        <span class="tag">Web, iPhone y Android</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Planes ====== -->
+<section class="section plans" id="planes">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Planes y precios</span>
+      <h2>Desde el plan Profesional <span class="grad">hasta tu propia marca blanca.</span></h2>
+      <p>Tres planes que crecen contigo, desde <b>$9</b> por unidad activa al mes. Puedes subir de plan cuando lo necesites.</p>
+    </div>
+
+    <div class="billing-row reveal">
+      <div class="billing-toggle" role="group" aria-label="Periodicidad de cobro">
+        <button type="button" class="on" id="btnMonthly" aria-pressed="true">Mensual</button>
+        <button type="button" id="btnAnnual" aria-pressed="false">Anual <span class="save">Ahorra hasta 20%</span></button>
+      </div>
+    </div>
+
+    <div class="plans-grid">
+      <!-- Profesional (plan de entrada) -->
+      <article class="plan reveal" data-delay="1" id="plan-profesional">
+        <h3>Profesional</h3>
+        <p class="pdesc">Para flotas que necesitan operar, controlar costos y documentar cada entrega.</p>
+        <div class="price">
+          <span class="cur">$</span><span class="num" data-monthly="9" data-annual="7">9</span>
+          <span class="per">USD<br>por unidad / mes</span>
+        </div>
+        <p class="billed" data-billed-monthly="Facturado mes a mes" data-billed-annual="Facturado anual · equivale a $7/mes">Facturado mes a mes</p>
+        <ul>
+          <li class="head">Todo para operar tu flota desde el día 1:</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Rastreo en vivo, historial de 31 días, geocercas y alertas push</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>App móvil (PWA) y reportes en Excel, PDF y CSV</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Viajes, paradas, ralentí y excesos de velocidad</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Rutas programadas y monitoreo de cumplimiento</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Mantenimiento, combustible y contadores</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Formularios, inspecciones y tareas con firma</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Chat con el conductor</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Avisos por correo y WhatsApp</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Hasta 5 usuarios</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contacto">Solicitar Profesional</a>
+        <p class="foot">Ideal para distribuidoras, reparto y transporte mediano.</p>
+      </article>
+
+      <!-- Empresarial -->
+      <article class="plan featured reveal" data-delay="2" id="plan-empresarial">
+        <span class="badge">Más popular</span>
+        <h3>Empresarial</h3>
+        <p class="pdesc">Todo el poder operativo, de seguridad y de video para flotas grandes.</p>
+        <div class="price">
+          <span class="cur">$</span><span class="num" data-monthly="12" data-annual="10">12</span>
+          <span class="per">USD<br>por unidad / mes</span>
+        </div>
+        <p class="billed" data-billed-monthly="Facturado mes a mes" data-billed-annual="Facturado anual · equivale a $10/mes">Facturado mes a mes</p>
+        <ul>
+          <li class="head">Todo lo de Profesional, y además:</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Horas de servicio (HOS) y control de jornada</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Tableros, KPIs y puntaje de conductores</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Centro de alertas con SLA y automatizaciones</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Comandos remotos: corte de motor, seguros y sirena</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Video en vivo, cámaras y evidencias</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Diagnóstico del motor y sensores avanzados</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Asistente con IA y usuarios ilimitados</li>
+        </ul>
+        <a class="btn btn-primary" href="#contacto">Solicitar Empresarial</a>
+        <p class="foot">Ideal para transporte de carga, pasajeros y seguridad.</p>
+      </article>
+
+      <!-- Marca Blanca -->
+      <article class="plan reveal" data-delay="3" id="plan-marca-blanca">
+        <h3>Marca Blanca</h3>
+        <p class="pdesc">Para revendedores, integradores y empresas que quieren su propia plataforma.</p>
+        <div class="price">
+          <span class="cur">$</span><span class="num" data-monthly="15" data-annual="12">15</span>
+          <span class="per">USD<br>por unidad / mes</span>
+        </div>
+        <p class="billed" data-billed-monthly="Facturado mes a mes" data-billed-annual="Facturado anual · equivale a $12/mes">Facturado mes a mes</p>
+        <ul>
+          <li class="head">Todo lo de Empresarial, y además:</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Marca blanca: logo, colores, nombre y dominio</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Multiempresa con permisos por usuario y módulo</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Cobros automáticos y facturación por empresa</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Respaldos diarios y auditoría inmutable</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Reenvío de datos firmado (HMAC) e integraciones</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Prueba de equipos (lab) y equipos ilimitados</li>
+          <li><svg fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>Soporte prioritario dedicado</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contacto">Hablar con ventas</a>
+        <p class="foot">Ideal para empresas de rastreo y distribuidores.</p>
+      </article>
+    </div>
+
+    <div class="plans-foot reveal">
+      <span><b>Precios de referencia en USD por unidad activa al mes.</b> El sistema de cobros permite configurar precio, moneda (NIO o USD), día de pago, impuesto y periodo de gracia para cada empresa.</span>
+      <a class="btn btn-ghost btn-sm" href="#contacto">Cotizar mi flota <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <!-- Tabla comparativa -->
+    <div class="compare reveal">
+      <h3>Compara los planes en detalle</h3>
+      <p>Marca lo que incluye cada nivel y elige según el tamaño de tu operación.</p>
+      <div class="table-scroll">
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col">Funcionalidad</th>
+              <th scope="col">Profesional</th>
+              <th scope="col" class="col-feat">Empresarial</th>
+              <th scope="col">Marca Blanca</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Rastreo en vivo e historial de 31 días</th><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Geocercas y alertas push</th><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Reportes en Excel, PDF y CSV</th><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">App móvil PWA (iPhone y Android)</th><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Viajes, paradas, ralentí y excesos</th><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Rutas programadas con monitoreo</th><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Mantenimiento, combustible y contadores</th><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Formularios, inspecciones y tareas con firma</th><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Avisos por correo y WhatsApp</th><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Chat con el conductor</th><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Usuarios incluidos</th><td><span class="txt">5</span></td><td class="col-feat"><span class="txt">Ilimitados</span></td><td><span class="txt">Ilimitados</span></td></tr>
+            <tr><th scope="row">Horas de servicio (HOS) y jornada</th><td><span class="no">—</span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Tableros, KPIs y puntaje de conductores</th><td><span class="no">—</span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Centro de alertas con SLA y automatizaciones</th><td><span class="no">—</span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Comandos remotos: corte de motor, seguros y sirena</th><td><span class="no">—</span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Video en vivo, cámaras y evidencias</th><td><span class="no">—</span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Diagnóstico del motor y sensores avanzados</th><td><span class="no">—</span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Asistente con IA</th><td><span class="no">—</span></td><td class="col-feat"><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Marca blanca y multiempresa</th><td><span class="no">—</span></td><td class="col-feat"><span class="no">—</span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Cobros automáticos y facturación por empresa</th><td><span class="no">—</span></td><td class="col-feat"><span class="no">—</span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Respaldos diarios y auditoría inmutable</th><td><span class="no">—</span></td><td class="col-feat"><span class="no">—</span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Reenvío de datos firmado e integraciones</th><td><span class="no">—</span></td><td class="col-feat"><span class="no">—</span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+            <tr><th scope="row">Soporte prioritario dedicado</th><td><span class="no">—</span></td><td class="col-feat"><span class="no">—</span></td><td><span class="ok"><svg fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Solo visible al imprimir el portafolio en PDF -->
+      <div class="print-only cmp-legend">
+        <span><b class="lg-ok">✓</b> Incluido en el plan</span>
+        <span><b class="lg-no">—</b> No incluido</span>
+        <span class="cmp-note">Precios de referencia en USD por unidad activa al mes · <a href="mailto:ventas@trackvid.com">ventas@trackvid.com</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Seguridad ====== -->
+<section class="section" id="seguridad">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Seguridad y confianza</span>
+      <h2>Diseñada para proteger <span class="grad">lo que más te importa.</span></h2>
+      <p>La seguridad no es un extra: está integrada en cada comando, cada consulta y cada registro de la plataforma.</p>
+    </div>
+    <div class="sec-grid">
+      <article class="sec-card reveal">
+        <span class="sico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bolt"/></svg></span>
+        <div><h3>Corte de motor seguro</h3><p>El sistema solo envía el corte si la unidad va a menos de 20 km/h. Si está en marcha, el comando queda en espera y vence.</p></div>
+      </article>
+      <article class="sec-card reveal" data-delay="1">
+        <span class="sico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-key"/></svg></span>
+        <div><h3>PIN + verificación en dos pasos</h3><p>Los comandos críticos exigen PIN y 2FA activo. Abrir seguros o cajuela solo se permite con el vehículo detenido.</p></div>
+      </article>
+      <article class="sec-card reveal" data-delay="2">
+        <span class="sico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-db"/></svg></span>
+        <div><h3>Auditoría inmutable</h3><p>Cada ubicación, reporte y comando queda en un registro encadenado con hash que no se puede borrar ni editar.</p></div>
+      </article>
+      <article class="sec-card reveal">
+        <span class="sico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-building"/></svg></span>
+        <div><h3>Cada cliente ve solo lo suyo</h3><p>Aislamiento multiempresa con permisos por usuario y por módulo. Una empresa nunca ve las unidades de otra.</p></div>
+      </article>
+      <article class="sec-card reveal" data-delay="1">
+        <span class="sico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-lock"/></svg></span>
+        <div><h3>Cifrado y buenas prácticas</h3><p>Contraseñas con scrypt, tokens JWT, HTTPS automático, cabeceras de seguridad y consultas SQL siempre parametrizadas.</p></div>
+      </article>
+      <article class="sec-card reveal" data-delay="2">
+        <span class="sico"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clock"/></svg></span>
+        <div><h3>Respaldos y consentimiento</h3><p>Respaldo diario de la base de datos con 14 días de retención y registro de consentimiento para rastreo de personas (Ley 787, LGPD, GDPR).</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Preguntas frecuentes ====== -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Lo que suelen <span class="grad">preguntarnos.</span></h2>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>¿Qué necesito para empezar a usar TrackVid?</summary>
+        <div class="ans">Solo un <b>equipo GPS compatible</b> instalado en el vehículo y una <b>SIM con datos</b>. Apuntas el equipo a nuestro servidor (puerto 5027), creas tu cuenta y empiezas a ver posiciones en el mapa. No necesitas instalar servidores ni programas especiales.</div>
+      </details>
+      <details>
+        <summary>¿Funciona con los equipos GPS que ya tengo instalados?</summary>
+        <div class="ans">Sí. TrackVid reconoce automáticamente el protocolo en un mismo puerto: <b>Teltonika</b> (FMC130, FMC920, DualCam, Iridium Edge), <b>Concox/GT06</b>, <b>JT/T 808 y 1078</b>, Queclink, Meitrack, Ruptela, Suntech, Coban, H02, TK103, Xexun, Meiligao, GT02, Eelink, Wialon IPS, Globalstar y más. También puedes usar el <b>teléfono como rastreador</b> con una app compatible o el envío web.</div>
+      </details>
+      <details>
+        <summary>¿Cómo se cobra el servicio?</summary>
+        <div class="ans">Se cobra <b>por unidad activa al mes</b>, según el plan que elijas (Profesional, Empresarial o Marca Blanca). Los precios mostrados son de referencia en USD y se pueden configurar en moneda local, con día de pago, impuesto y periodo de gracia. Si tienes varias unidades, solicita una cotización.</div>
+      </details>
+      <details>
+        <summary>¿Puedo tener la plataforma con mi propia marca?</summary>
+        <div class="ans">Sí. Con el plan <b>Marca Blanca</b> pones tu nombre, logo, colores y frase en el panel y en la app. Además puedes administrar varias empresas (tus clientes) con permisos independientes, cobros automáticos, facturación y respaldos diarios.</div>
+      </details>
+      <details>
+        <summary>¿Necesito descargar una app de la tienda?</summary>
+        <div class="ans">No. TrackVid es una <b>aplicación web instalable (PWA)</b>: en iPhone la agregas desde Safari con "Agregar a pantalla de inicio" y en Android desde Chrome con "Instalar app". Recibes notificaciones push, envías comandos y ves el mapa con las mismas funciones que en la web.</div>
+      </details>
+      <details>
+        <summary>¿Puedo abrir o cerrar las puertas y apagar el motor desde el teléfono?</summary>
+        <div class="ans">Sí, si tu equipo y cableado lo permiten (por relé o CAN-CONTROL en equipos como el FMC130). El corte de motor solo se ejecuta a menos de 20 km/h y abrir seguros o cajuela solo con el vehículo detenido. Todo comando crítico pide <b>PIN y 2FA</b>, y el estado cambia únicamente cuando el equipo confirma.</div>
+      </details>
+      <details>
+        <summary>¿Quién puede ver los datos de mi flota?</summary>
+        <div class="ans">Solo los usuarios de tu empresa que tú autorices, con permisos por módulo y por unidad. Cada empresa está aislada de las demás y cada consulta queda registrada en una auditoría inmutable. Los respaldos se hacen a diario.</div>
+      </details>
+      <details>
+        <summary>¿Puedo cambiar de plan o cancelar cuando quiera?</summary>
+        <div class="ans">Sí. Puedes subir de plan a medida que crece tu flota o cancelar el servicio. Las unidades se activan y desactivan según tu suscripción; si deseas conservar tus datos, coordinamos la exportación antes de cancelar.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA final ====== -->
+<section class="section" id="contacto" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <span class="eyebrow">Solicita una demostración</span>
+        <h2>¿Listo para ver tu flota <span class="grad">como nunca?</span></h2>
+        <p>Te mostramos TrackVid funcionando con tus vehículos, resolvemos tus dudas y te ayudamos a elegir el plan ideal. Sin compromiso.</p>
+        <div class="cta-contact">
+          <!-- Datos de contacto de TrackVid -->
+          <a href="mailto:ventas@trackvid.com?subject=Solicito%20una%20demo%20de%20TrackVid"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mail"/></svg> ventas@trackvid.com</a>
+          <a class="wa" href="https://wa.me/50587314173?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20TrackVid" target="_blank" rel="noopener"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-wa"/></svg> WhatsApp +505 8731 4173</a>
+          <a href="https://rastreo.solutionstrack.com" target="_blank" rel="noopener"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-globe"/></svg> Ver plataforma en vivo</a>
+          <span style="display:inline-flex;align-items:center;gap:8px"><svg style="width:16px;height:16px;color:#4fc3f7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-map"/></svg> Managua, Nicaragua · Centroamérica</span>
+        </div>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-wa" href="https://wa.me/50587314173?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20TrackVid" target="_blank" rel="noopener">Escríbenos por WhatsApp <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-wa"/></svg></a>
+        <a class="btn btn-ghost" href="mailto:ventas@trackvid.com?subject=Quiero%20una%20demo%20de%20TrackVid">Solicitar demo por correo</a>
+        <a class="btn btn-ghost" href="#planes">Comparar planes</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ====== Pie ====== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo-pill"><img src="img/logo.png" alt="Track Solutions · TrackVid"></span>
+        <p>TrackVid es la plataforma de rastreo GPS profesional, 100% marca blanca, para vehículos, flotas, personas y objetos. Hecha en Nicaragua para toda Centroamérica.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Producto</h4>
+        <a href="#funciones">Funciones</a>
+        <a href="#pantallas">Pantallas</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#planes">Planes y precios</a>
+      </div>
+      <div class="foot-col">
+        <h4>Confianza</h4>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contacto</h4>
+        <a href="mailto:ventas@trackvid.com">ventas@trackvid.com</a>
+        <a href="https://wa.me/50587314173?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20TrackVid" target="_blank" rel="noopener">WhatsApp +505 8731 4173</a>
+        <a href="https://rastreo.solutionstrack.com" target="_blank" rel="noopener">rastreo.solutionstrack.com</a>
+        <span>Managua, Nicaragua</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="anio">2026</span> TrackVid · Plataforma de rastreo GPS. Todos los derechos reservados.</span>
+      <span class="mini"><img src="img/icon-512.png" alt=""> Hecho con tecnología propia · Web + App iOS/Android</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
